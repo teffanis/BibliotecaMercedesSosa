@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro | Biblioteca Mercedes Sosa</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="auth-page welcome-page video-bg-page">
+  <section class="welcome-hero" aria-label="Bienvenida">
+    <video class="welcome-video" autoplay muted loop playsinline>
+      <source src="<%= bannerVideoPath %>" type="video/mp4" />
+    </video>
+    <div class="welcome-overlay"></div>
+
+    <div class="welcome-content">
+      <div class="welcome-text">
+        <h1>Bienvenido a Biblioteca Mercedes Sosa</h1>
+        <p>Creá tu cuenta y accedé a nuestra colección de libros.</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="auth-card welcome-auth-card">
+    <h1>Crear cuenta</h1>
+    <p>Registrate para comprar libros de todas las categorías.</p>
+
+    <% if (error) { %>
+      <div class="alert"><%= error %></div>
+    <% } %>
+
+    <form method="POST" action="/register" class="auth-form">
+      <label>Email</label>
+      <input type="email" name="email" required />
+
+      <label>Contraseña</label>
+      <input type="password" name="password" required minlength="6" />
+
+      <button type="submit">Crear cuenta</button>
+    </form>
+
+    <p class="auth-footer">¿Ya tenés cuenta? <a href="/login">Ingresá</a></p>
+  </main>
+</body>
+</html>

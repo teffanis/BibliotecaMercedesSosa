@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienda de Libros</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="video-bg-page">
+  <header class="topbar">
+    <div>
+      <h1>Biblioteca Mercedes Sosa</h1>
+      <p>Bienvenido/a, <strong><%= user.email %></strong></p>
+    </div>
+    <form method="POST" action="/logout">
+      <button type="submit" class="secondary">Cerrar sesión</button>
+    </form>
+  </header>
+
+  <section class="welcome-hero" aria-label="Bienvenida">
+    <video class="welcome-video" autoplay muted loop playsinline>
+      <source src="<%= bannerVideoPath %>" type="video/mp4" />
+    </video>
+    <div class="welcome-overlay"></div>
+
+    <div class="welcome-content">
+      <div class="welcome-text">
+        <h1>Biblioteca Mercedes Sosa</h1>
+        <p>Explorá libros por categoría y comprá de forma segura con Mercado Pago.</p>
+      </div>
+    </div>
+  </section>
+
+  <% if (!mpEnabled) { %>
+    <div class="warning">Configurá <strong>MP_ACCESS_TOKEN</strong> en tu archivo .env para habilitar Mercado Pago.</div>
+  <% } %>
+
+  <% if (query && query.status) { %>
+    <div class="notice">Estado de pago: <%= query.status %></div>
+  <% } %>
+
+  <main class="catalog">
+    <% const labels = { terror: 'Terror', fantasia: 'Fantasía', documental: 'Documental', historia: 'Historia', otros: 'Otros' }; %>
+    <% Object.keys(categories).forEach((key) => { %>
+      <section class="category category-<%= key %>">
+        <h2 class="category-title"><%= labels[key] || key %></h2>
+        <div class="grid">
+          <% categories[key].forEach((book) => { %>
+            <article class="book-card">
+              <h3><%= book.title %></h3>
+              <p class="author"><%= book.author %></p>
+              <p class="price">$ <%= book.price.toLocaleString('es-AR') %></p>
+              <button class="buy-btn" data-book-id="<%= book.id %>" <%= !mpEnabled ? 'disabled' : '' %>>
+                Pagar con Mercado Pago
+              </button>
+            </article>
+          <% }) %>
+        </div>
+      </section>
+    <% }) %>
+  </main>
+
+  <section class="contact-window" aria-label="Ventana de conversación">
+    <div class="contact-card">
+      <h2>Ventana de conversación</h2>
+      <p>Dejanos tu consulta y te respondemos por WhatsApp.</p>
+
+      <form id="contactForm" class="contact-form">
+        <label for="contactName">Nombre</label>
+        <input id="contactName" name="name" type="text" required />
+
+        <label for="contactEmail">Mail</label>
+        <input id="contactEmail" name="email" type="email" required />
+
+        <label for="contactBook">Libro</label>
+        <input id="contactBook" name="book" type="text" required />
+
+        <label for="contactComment">Comentario</label>
+        <textarea id="contactComment" name="comment" rows="4" required></textarea>
+
+        <button
+          type="button"
+          id="whatsappBtn"
+          class="whatsapp-btn"
+          data-whatsapp-number="<%= whatsappNumber %>"
+        >
+          Comunicar por WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <script src="/store.js"></script>
+</body>
+</html>
